@@ -1,14 +1,15 @@
-import { serve } from "@hono/node-server";
+import { serve } from '@hono/node-server';
 
-import { showRoutes } from "hono/dev";
-import app from "./app";
+import { showRoutes } from 'hono/dev';
+import app from './app';
+import { env } from './config/env';
 
-const port = 3000;
+const port = Number(env.PORT);
 console.log(`Server is running on port - ${port}`);
 
 serve({
-	fetch: app.fetch,
-	port,
+  fetch: app.fetch,
+  port,
 });
 
 showRoutes(app);

@@ -1,0 +1,45 @@
+version: "3.7"
+
+services:
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: base
+    volumes:
+      - ./src:/home/node/app/src
+    container_name: api
+    env_file:
+      - .env
+    depends_on:
+      - postgres
+      - redis
+    ports:
+      - "4040:4040"
+    command: pnpm run dev
+    environment:
+      DB_HOST: postgres
+      DB_PORT: 5432
+      REDIS_URI: redis://redis:6379
+
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: secret
+      POSTGRES_DB: starter
+    ports:
+      - "54321:5432"
+    volumes:
+      - starter-db-volume:/var/lib/postgresql/data
+  redis:
+    container_name: redis
+    image: redis
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+
+volumes:
+  starter-db-volume:
+  redis_data:

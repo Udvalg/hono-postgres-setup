@@ -1,6 +1,7 @@
-import { swaggerUI } from "@hono/swagger-ui";
-import { Hono } from "hono";
+import { Hono } from 'hono';
 
-const swaggerApp = new Hono().get("/", swaggerUI({ url: "/api/doc" }));
+const health = new Hono().get('/', async (c) => {
+  return c.json('ok');
+});
 
-export default swaggerApp;
+export default health;
