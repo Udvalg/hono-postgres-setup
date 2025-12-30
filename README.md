@@ -1,4 +1,4 @@
-# Techn0 API
+@ Hono Postgres setup
 
 ## Built With
 
